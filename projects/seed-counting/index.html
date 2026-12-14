@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="A computer vision study in automated seed counting, using morphology, watershed segmentation, texture features and regression.">
+  <title>Automated Seed Counting — Nosa Peter Inwe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to project</a>
+  <header class="topbar">
+    <a class="wordmark" href="../../#projects" aria-label="Nosa Peter Inwe portfolio">NPI<span> / </span>Selected work</a>
+    <nav class="topnav" aria-label="Project navigation">
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="https://github.com/nosainwe/seed-counting-computer-vision/blob/HEAD/main_analysis.ipynb" target="_blank" rel="noopener noreferrer">Notebook <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/nosainwe/seed-counting-computer-vision/blob/HEAD/Project_Report.pdf" target="_blank" rel="noopener noreferrer">Report <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="back-link" href="../../#projects"><span aria-hidden="true">←</span> Portfolio</a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="project-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Digital image processing <span class="eyebrow-sep">·</span> iPSRS <span class="eyebrow-sep">·</span> 2025</p>
+        <h1 id="project-title">Automated seed<br><em>counting.</em></h1>
+        <p class="lede">Exploring how classical computer vision and lightweight machine learning can turn a photograph of seeds into a more useful count.</p>
+        <div class="hero-meta"><span>Nosa Peter Inwe</span><span>Computer vision</span><span>Image processing</span></div>
+      </div>
+    </section>
+
+    <section class="demo-section wrap" aria-labelledby="demo-title">
+      <div class="section-heading demo-heading">
+        <div><p class="eyebrow">Visual evidence <span class="eyebrow-sep">/</span> workflow 01</p><h2 id="demo-title">From image to markers</h2></div>
+        <p class="heading-aside">Drag the handle to compare the report’s original photo with its final watershed view.</p>
+      </div>
+      <figure class="comparison-figure">
+        <div class="comparison" id="comparison" data-comparison>
+          <div class="comparison-fallback" data-fallback>
+            <div class="fallback-panel"><img src="assets/seed-input.webp" alt="Photograph of many small brown seeds scattered across white paper"><span>Input image</span></div>
+            <div class="fallback-panel"><img src="assets/seed-watershed.webp" alt="The same seed image with purple watershed marker outlines"><span>Watershed markers</span></div>
+          </div>
+          <div class="comparison-live" data-live hidden>
+            <img class="compare-base" src="assets/seed-input.webp" alt="Input image: small brown seeds scattered across white paper">
+            <div class="compare-top" data-top><img src="assets/seed-watershed.webp" alt="Watershed result: markers drawn over the same seed image"></div>
+            <div class="compare-divider" data-divider aria-hidden="true"><span class="handle"><span>↔</span></span></div>
+            <div class="compare-label label-input" aria-hidden="true">INPUT</div>
+            <div class="compare-label label-output" aria-hidden="true">WATERSHED</div>
+            <label class="visually-hidden" for="compare-range">Compare input image and watershed markers</label>
+            <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="52" aria-valuetext="Input and watershed view, split evenly">
+          </div>
+        </div>
+        <figcaption class="figure-caption"><span>Figure 2 <i> / </i> Input and final watershed stage</span><span>Image source: project report, p. 5</span></figcaption>
+      </figure>
+      <p class="demo-note"><span class="note-mark" aria-hidden="true">↗</span> Purple markers show candidate seed locations in the watershed result.</p>
+    </section>
+
+    <section class="method-section wrap" id="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Three workflows <span class="eyebrow-sep">/</span> one counting problem</p><h2 id="method-title">Three counting<br>workflows</h2></div>
+        <p class="heading-aside">The study asks how far image processing can go before texture and learned patterns add value.</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-card featured-card">
+          <span class="card-number">01</span><span class="card-tag">CLASSICAL VISION</span>
+          <h3>Correct, then separate</h3>
+          <p>Top-Hat correction flattens uneven illumination. Difference of Gaussians sharpens structure, then watershed uses distance markers to divide touching seeds.</p>
+          <div class="process-line"><span>Top-Hat</span><b>→</b><span>DoG</span><b>→</b><span>Watershed</span></div>
+        </article>
+        <article class="workflow-card">
+          <span class="card-number">02</span><span class="card-tag">TEXTURE FEATURES</span>
+          <h3>Turn texture into energy</h3>
+          <p>Local Binary Patterns capture local texture. Blurring their map creates smoother regions, though connected texture regions can merge where seeds touch.</p>
+          <div class="process-line"><span>LBP</span><b>→</b><span>Blur</span><b>→</b><span>Threshold</span></div>
+        </article>
+        <article class="workflow-card">
+          <span class="card-number">03</span><span class="card-tag">RANDOM FOREST</span>
+          <h3>Estimate the whole count</h3>
+          <p>The notebook’s Random Forest combines global image statistics with counts from workflows 1 and 2. It estimates total count without locating every seed.</p>
+          <div class="process-line"><span>Image stats</span><b>→</b><span>Regressor</span><b>→</b><span>Count</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="results-section" id="results" aria-labelledby="results-title">
+      <div class="wrap results-inner">
+        <div class="section-heading results-heading">
+          <div><p class="eyebrow">Held-out model run <span class="eyebrow-sep">/</span> count prediction</p><h2 id="results-title">Held-out<br><em>count error</em></h2></div>
+          <p class="heading-aside">The saved notebook evaluates its Random Forest on a 25% holdout using per-image counts.</p>
+        </div>
+        <div class="result-panel">
+          <div class="result-metric"><strong>1.86</strong><span>seeds mean absolute error</span></div>
+          <div class="result-context">
+            <p>Mean absolute error measures the average difference between predicted and true counts. The notebook’s saved Random Forest output reports 1.861 seeds on its held-out portion. It estimates total counts per image. The watershed marker view shows segmentation output.</p>
+            <div class="result-facts"><span><b>141</b> feature rows</span><span><b>25%</b> holdout</span><span><b>2.65</b> seeds RMSE</span></div>
+          </div>
+        </div>
+        <p class="chart-source">Source: saved output in the public analysis notebook. Classical workflow findings are documented separately in the project report.</p>
+      </div>
+    </section>
+
+    <section class="project-footer wrap" aria-labelledby="project-footer-title">
+      <div class="footer-copy"><p class="eyebrow">Explore the project</p><h2 id="project-footer-title">Open notebook.<br><em>Read the report.</em></h2><p>Methods and evaluation are documented in the public project repository.</p></div>
+      <div class="footer-links">
+        <a href="https://github.com/nosainwe/seed-counting-computer-vision" target="_blank" rel="noopener noreferrer"><span>Repository</span><b aria-hidden="true">↗</b></a>
+        <a href="https://github.com/nosainwe/seed-counting-computer-vision/blob/HEAD/main_analysis.ipynb" target="_blank" rel="noopener noreferrer"><span>Analysis notebook</span><b aria-hidden="true">↗</b></a>
+        <a href="https://github.com/nosainwe/seed-counting-computer-vision/blob/HEAD/Project_Report.pdf" target="_blank" rel="noopener noreferrer"><span>Full project report</span><b aria-hidden="true">↗</b></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>© 2025 Nosa Peter Inwe</span><a href="../../#projects">Back to portfolio <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
